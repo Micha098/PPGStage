@@ -56,9 +56,8 @@ class Scorer:
         meta = json.load(open(Path(weights_dir) / f'{stem}.json'))  # classes + input scaling of the fit set
         self.names = meta['names']
         self.med, self.iqr = np.asarray(meta['med']), np.asarray(meta['iqr'])
-        self.input = meta.get('input', 'both')
-        self.net = RawNet(c_min=19 if self.input == 'both' else 1, n_cls=len(self.names),
-                          c_raw=4 if self.input == 'acc' else 5)
+        self.input = meta.get('input', 'raw')
+        self.net = RawNet(n_cls=len(self.names), c_raw=4 if self.input == 'acc' else 5)
         self.net.load_state_dict(torch.load(Path(weights_dir) / f'{stem}.pt', map_location='cpu', weights_only=True))
         self.net.eval().to(device)
         self.device = device
@@ -73,15 +72,14 @@ class Scorer:
         """start/end: bedtime and rise time (Unix seconds or time strings with an offset); bvp: DataFrame (time, bvp);
         acc: DataFrame (time, x, y, z) in g; minutes: Empatica per-minute DataFrame (optional; needed for LightGBM and
         for Empatica's wear detection). Returns (epochs DataFrame, night summary dict)."""
-        if self.input == 'raw' and bvp is None and acc is None:
+        if bvp is None and acc is None:
             raise ValueError('the deep network needs the raw pulse and/or accelerometer data')
         if self.input == 'acc' and acc is None:
             raise ValueError('the motion-only network needs the raw accelerometer data')
         start, end = to_unix(start), to_unix(end)
         E = epoch_table(minutes, start, end)
         z = network_minute_inputs(E, self.med, self.iqr)
-        if self.input != 'both':
-            z = z[:, [len(self.med) - 1]]  # scaled hours since the start of the night (last input)
+        z = z[:, [len(self.med) - 1]]  # scaled hours since the start of the night (last input)
         z = torch.from_numpy(z)[None]
         raw = acc_epochs(acc, start, len(E)) if self.input == 'acc' else raw_epochs(bvp, acc, start, len(E))
         r = torch.from_numpy(raw).float()[None]

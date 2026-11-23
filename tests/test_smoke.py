@@ -61,7 +61,7 @@ def test_score_night_end_to_end():
 def test_motion_only_network_shapes():
     import torch
     from wristsleep.model import RawNet
-    net = RawNet(c_min=1, n_cls=5, c_raw=4).eval()
+    net = RawNet(n_cls=5, c_raw=4).eval()
     with torch.no_grad():
         out = net(torch.zeros(1, 40, 4, 960), torch.zeros(1, 40, 1), torch.zeros(1, 40, dtype=torch.bool))
     assert out.shape == (1, 40, 5)
