@@ -21,14 +21,14 @@ SSP Dreem power filter); night-level measures on whole nights. Empatica's own sl
 | | Deep network | LightGBM | Empatica |
 |---|---|---|---|
 | Wake/sleep kappa | **0.85** | **0.85** | 0.69 |
-| F1 sleep / wake | 0.98 / 0.87 | 0.98 / 0.87 | 0.94 / 0.75 |
+| F1 sleep / wake | 0.98 / 0.87 | 0.97 / 0.87 | 0.94 / 0.75 |
 | 4-stage Cohen's kappa | **0.71** | 0.62 | – |
-| Macro F1 (4 stages) | **0.79** | 0.73 | – |
+| Macro F1 (4 stages) | **0.80** | 0.73 | – |
 | F1 light / N3 / REM | **0.72 / 0.84 / 0.75** | 0.64 / 0.79 / 0.60 | – |
-| 5-stage kappa (N1 F1) | **0.68** (0.36) | 0.59 (0.27) | – |
-| Sleep onset latency: bias, r per night | −1.4 min, **0.88** | +0.9 min, 0.82 | −1.9 min, 0.88 |
-| Total sleep time: bias, r per night | +28 min, 0.93 | +22 min, 0.93 | −37 min, 0.85 |
-| WASO: bias, within-child r | −8.6 min, 0.44 | −6.5 min, 0.55 | +52 min, 0.35 |
+| 5-stage kappa (N1 F1) | **0.68** (0.34) | 0.59 (0.27) | – |
+| Sleep onset latency: bias, r per night | −2.0 min, **0.89** | +0.8 min, 0.84 | −1.9 min, **0.89** |
+| Total sleep time: bias, r per night | +31 min, 0.92 | +21 min, 0.91 | −38 min, 0.82 |
+| WASO: bias, within-child r | −9.6 min, 0.49 | −4.8 min, 0.54 | +52 min, 0.34 |
 
 Sleep and wake are separated with high agreement by both models, well above the wristband's own algorithm, and the
 deep network identifies deep and REM sleep well. Sleep onset latency and total sleep time track the EEG closely from
