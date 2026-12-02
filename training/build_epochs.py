@@ -27,6 +27,10 @@ def read_dreem_hypno(f, t0_local):
     if not head.startswith('Dreem Hypnogram Export'):
         d = pd.read_csv(f, sep='\t')
         d['t'] = pd.to_datetime(d['time'], utc=True)
+        # recordings > ~20 h: the harmonized export steps the date back one day at the next evening
+        # (e.g. 02-03 18:59:56 -> 02-02 19:00:26); undo it so the rows stay in recording order
+        back = d['t'].diff() < -pd.Timedelta(hours=12)
+        d['t'] += pd.to_timedelta(back.cumsum(), unit='D')
         return d
     with open(f) as fh:
         skip = next(i for i, line in enumerate(fh) if line.startswith('Sleep Stage'))
@@ -56,7 +60,8 @@ def main():
             h['t'] += pd.Timedelta(days=1)  # known one-day-early Dreem timestamps (as stage1_eeg)
         h['t'] = h['t'].dt.tz_convert(rec.loc[r.name, 'tz_str']).dt.tz_localize(None)
         h['stage'] = h['Sleep Stage'].where(h['Sleep Stage'].isin([0, 1, 2, 3, 4]))
-        h = h[h.t <= h.t.iloc[0] + pd.Timedelta(hours=16)]  # recordings > 16 h: keep the night
+        assert not h.t.duplicated().any(), f'repeated epoch times in {f}'
+        h = h[h.t < h.t.iloc[0] + pd.Timedelta(hours=16)]  # recordings > 16 h: keep the night (<= 1,920 epochs)
         x = emp[r.SPID]
         x = x[~x.index.duplicated()]
         w = x.reindex(h.t.dt.floor('min')).reset_index(drop=True)
