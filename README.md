@@ -104,14 +104,14 @@ the night. Held-out agreement with the EEG headband, next to the pulse + motion 
 
 | | Pulse + motion | Motion only |
 |---|---|---|
-| Wake/sleep kappa | 0.85 | 0.85 |
-| Wake F1 | 0.87 | 0.87 |
-| 4-stage kappa (macro F1) | **0.71** (0.80) | 0.60 (0.71) |
-| 5-stage kappa | **0.68** | 0.58 |
-| F1 light / N3 / REM | **0.72 / 0.83 / 0.75** | 0.61 / 0.81 / 0.55 |
-| Sleep onset latency: bias, r per night | −1.4 min, 0.88 | −3.8 min, 0.87 |
-| Total sleep time: bias, r per night | +28 min, 0.93 | +34 min, 0.94 |
-| WASO: bias, within-child r | −8.6 min, 0.44 | −11.1 min, 0.50 |
+| Wake/sleep kappa | 0.85 | 0.86 |
+| Wake F1 | 0.87 | 0.88 |
+| 4-stage kappa (macro F1) | **0.71** (0.80) | 0.61 (0.72) |
+| 5-stage kappa | **0.68** | 0.59 |
+| F1 light / N3 / REM | **0.72 / 0.84 / 0.75** | 0.62 / 0.81 / 0.55 |
+| Sleep onset latency: bias, r per night | −2.0 min, 0.89 | +0.1 min, 0.88 |
+| Total sleep time: bias, r per night | +31 min, 0.92 | +28 min, 0.92 |
+| WASO: bias, within-child r | −9.6 min, 0.49 | −10.7 min, 0.52 |
 
 Motion alone detects sleep and wake as well as pulse + motion, and deep sleep nearly as well; the pulse signal is
 what identifies REM sleep. Use the motion-only model for sleep/wake, SOL, TST and WASO from accelerometer-only devices,
