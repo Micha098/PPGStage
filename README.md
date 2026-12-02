@@ -100,14 +100,14 @@ start of the night. Held-out agreement with the EEG headband, next to the pulse 
 
 | | Pulse + motion | Pulse only |
 |---|---|---|
-| Wake/sleep kappa | 0.85 | 0.85 |
-| Wake F1 | 0.87 | 0.87 |
+| Wake/sleep kappa | 0.85 | 0.86 |
+| Wake F1 | 0.87 | 0.88 |
 | 4-stage kappa (macro F1) | 0.71 (0.80) | 0.71 (0.80) |
-| 5-stage kappa | 0.68 | 0.68 |
-| F1 light / N3 / REM | 0.72 / 0.83 / 0.75 | 0.72 / 0.84 / 0.75 |
-| Sleep onset latency: bias, r per night | −1.4 min, 0.88 | −1.9 min, 0.88 |
-| Total sleep time: bias, r per night | +28 min, 0.93 | +28 min, 0.93 |
-| WASO: bias, within-child r | −8.6 min, 0.44 | −7.7 min, 0.49 |
+| 5-stage kappa | 0.68 | 0.69 |
+| F1 light / N3 / REM | 0.72 / 0.84 / 0.75 | 0.72 / 0.84 / 0.75 |
+| Sleep onset latency: bias, r per night | −2.0 min, 0.89 | −2.1 min, 0.90 |
+| Total sleep time: bias, r per night | +31 min, 0.92 | +29 min, 0.92 |
+| WASO: bias, within-child r | −9.6 min, 0.49 | −9.1 min, 0.57 |
 
 The pulse waveform alone stages sleep as well as pulse + motion: the accelerometer adds nothing once the raw pulse is
 available, probably because movement also shows in the pulse waveform. Use the pulse-only model for nights where the
