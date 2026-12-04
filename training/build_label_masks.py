@@ -6,11 +6,11 @@ Which Dreem epochs to trust as labels: the reliable stretches, a mask over wrist
                   reliable stretch are kept, including wake, so the rule does not filter out awakenings.
 
 Noisy sleep epoch (both F7-O1 and F8-O2 must be clean; a channel is noisy when any of the following holds):
-  - SSP power filter, per child (SSP_analysis/dreem_processing/power_filter.py): kurtosis, max amplitude, variance or
-    root total power above the lower channel's median + 3 x IQR (75th percentile - median), over the child's epochs
+  - SSP power filter, per child (SSP_analysis/dreem_processing/power_filter.py): kurtosis, max amplitude, variance,
+    root total power or log10 20-40 Hz power (broadband contact noise) above the lower channel's median + 3 x IQR
+    (75th percentile - median), over the child's epochs
   - SSP power filter, global: the same feature above its 95th percentile over all epochs of that channel
-  - log10 20-40 Hz power > 1.2 (broadband contact noise)
-  - > 0.5 % of samples at |x| >= 500 uV
+  - SSP power filter, clipping: > 0.5 % of samples at |x| >= 500 uV (a yes/no flag, so no percentile threshold)
 or, for the epoch, relative beta (mean of the two channels) in the top 10 % for its Dreem stage (muscle / contact
 artefact).
 
@@ -31,13 +31,13 @@ OUT = os.environ.get('WRIST_MASK_OUT', f'{P}/wrist/label_masks.parquet')
 STRETCH = 20  # epochs (10 min)
 MAX_UNSCORED, MAX_NOISY = 0.2, 0.3
 CH = ['F7-O1', 'F8-O2']
-PF_FEAT = ['kurtosis', 'max_amplitude', 'variance', 'root_total_power']
+PF_CACHE = ['kurtosis', 'max_amplitude', 'variance', 'root_total_power']  # cache/eeg_power_filter_features.parquet
+PF_FEAT = PF_CACHE + ['noise_hf']                                            # + cache/eeg_quality.parquet
 
 
 def eeg_noisy(q):
-    """Per EEG epoch: 1 when F7-O1 or F8-O2 is noisy (power filter, 20-40 Hz power or amplitude), else 0."""
-    bad = {c: (q[f'noise_hf_{c}'] > 1.2).to_numpy() | q[f'noise_clip_{c}'].fillna(False).astype(bool).to_numpy()
-           for c in CH}
+    """Per EEG epoch: 1 when F7-O1 or F8-O2 is flagged by the power filter, else 0."""
+    bad = {c: q[f'noise_clip_{c}'].fillna(False).astype(bool).to_numpy() for c in CH}  # clipping
     for _, idx in q.groupby('SPID').indices.items():  # power filter stage 1: per child
         d = q.iloc[idx]
         for f in PF_FEAT:
@@ -59,7 +59,7 @@ def main():
     q = pd.read_parquet(f'{P}/cache/eeg_quality.parquet', columns=['name', 'epoch', 'time_utc'] +
                         [f'{k}_{c}' for c in CH for k in ['relative_power_beta', 'noise_hf', 'noise_clip']])
     pf = pd.read_parquet(f'{P}/cache/eeg_power_filter_features.parquet',
-                         columns=['name', 'epoch', 'SPID'] + [f'{f}_{c}' for c in CH for f in PF_FEAT])
+                         columns=['name', 'epoch', 'SPID'] + [f'{f}_{c}' for c in CH for f in PF_CACHE])
     q = q.merge(pf, on=['name', 'epoch'], how='left', validate='1:1')
     q['beta'] = q[[f'relative_power_beta_{c}' for c in CH]].mean(axis=1)
     q['reject'] = eeg_noisy(q)
