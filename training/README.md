@@ -14,6 +14,10 @@ scripts from this folder (`cd training`), so they can import each other.
 | 5b. Four stages | `merge_5stage.py` | joins labels and both models' out-of-fold predictions; N1 + N2 merged into Light -> `wrist/eval_pred.parquet` (used by all evaluation scripts and the figures notebook) |
 | 6. Final models | `train_final_lgbm.py`; `rawnet.py` with `RAWNET_FOLD=-1`; `export_weights.py` | all families, 20% for early stopping -> `wrist/lgbm_final_quality_5st.txt`, `wrist/rawnet_final_quality_5st_raw.pt` -> `weights/` |
 | 7. Evaluation | `evaluation/paper_metrics.py`, `evaluation/paper_tables.py`, `evaluation/score_5stage.py`, `evaluation/export_scored_nights.py` | out-of-fold predictions -> `wrist/paper/*.csv` (all tables of the paper) |
+| 7a. Reference rescoring | `reference/auto_staging.py` (cluster, conda env with yasa 0.6.4, mne and lunapi; one disBatch task per recording) | unclipped H5-derived Dreem EDFs -> `dreem/hypno_auto/<SPID>/auto_<recording>.csv`: YASA and POPS stages on the Dreem epoch grid with UTC epoch times and the time-joined Dreem stage (H5->EDF sample-rate drift nights resampled to their true rate) |
+| 7b. Hypnogram check | `evaluation/consensus_validation.py --wrong-nights` | nights whose Dreem labels differ from the time-joined Dreem hypnogram (hypnogram of another recording) -> `qc/wrong_dreem_hypnogram_nights.csv`, excluded by `evaluation/sensor_paper.py` |
+| 7c. Sensor comparison | `evaluation/sensor_paper.py` | the three networks (pulse + motion, pulse only, motion only), Empatica and LightGBM -> `wrist/paper/sensor/*.csv` |
+| 7d. Consensus reference | `evaluation/consensus_validation.py` | networks against the epochs on which Dreem, YASA and POPS agree, and against Dreem on the same epochs -> `wrist/paper/consensus/*.csv` |
 
 Environment variables: `SOP_PROJ` (data folder), `RAWNET_FOLD`, `RAWNET_SEED`, `RAWNET_MAX_EPOCHS`,
 `WRIST_CHILDREN` (CSV with SPID, group4, age, male, asd, adhd for the group analyses).
