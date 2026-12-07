@@ -2,8 +2,8 @@
 import numpy as np
 import pandas as pd
 
-from wristsleep.inputs import epoch_table, lgbm_features, network_minute_inputs, raw_epochs
-from wristsleep.measures import night_measures
+from ppgstage.inputs import epoch_table, lgbm_features, network_minute_inputs, raw_epochs
+from ppgstage.measures import night_measures
 
 START = 1_714_782_600.0  # 2024-05-04 00:30 UTC
 HOURS = 8
@@ -42,7 +42,7 @@ def test_night_measures():
 def test_score_night_end_to_end():
     import os
     import pytest
-    from wristsleep.score import WEIGHTS, Scorer
+    from ppgstage.score import WEIGHTS, Scorer
     if not os.path.exists(WEIGHTS / 'rawnet.pt'):
         pytest.skip('weights not present')
     minutes, bvp, acc = synthetic()
