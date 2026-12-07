@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wristsleep"
+name = "ppgstage"
 version = "0.1.0"
-description = "Sleep staging from Empatica EmbracePlus wrist data (raw pulse + motion deep network, LightGBM for WASO)"
+description = "PPGStage: Sleep staging from Empatica EmbracePlus wrist data (raw pulse + motion deep network, LightGBM for WASO)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -15,4 +15,4 @@ dependencies = ["numpy>=1.24", "pandas>=2.0", "torch>=2.1", "lightgbm>=4.0"]
 test = ["pytest"]
 
 [tool.setuptools]
-packages = ["wristsleep"]
+packages = ["ppgstage"]

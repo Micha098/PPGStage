@@ -2,8 +2,8 @@
 import numpy as np
 import pandas as pd
 
-from wristsleep.inputs import epoch_table, lgbm_features, network_minute_inputs, ppg_epochs, raw_epochs
-from wristsleep.measures import night_measures
+from ppgstage.inputs import epoch_table, lgbm_features, network_minute_inputs, ppg_epochs, raw_epochs
+from ppgstage.measures import night_measures
 
 START = 1_714_782_600.0  # 2024-05-04 00:30 UTC
 HOURS = 8
@@ -45,7 +45,7 @@ def test_night_measures():
 def test_score_night_end_to_end():
     import os
     import pytest
-    from wristsleep.score import WEIGHTS, Scorer
+    from ppgstage.score import WEIGHTS, Scorer
     if not os.path.exists(WEIGHTS / 'rawnet.pt'):
         pytest.skip('weights not present')
     minutes, bvp, acc = synthetic()
@@ -60,7 +60,7 @@ def test_score_night_end_to_end():
 
 def test_pulse_only_network_shapes():
     import torch
-    from wristsleep.model import RawNet
+    from ppgstage.model import RawNet
     net = RawNet(n_cls=5, c_raw=2).eval()
     with torch.no_grad():
         out = net(torch.zeros(1, 40, 2, 960), torch.zeros(1, 40, 1), torch.zeros(1, 40, dtype=torch.bool))
@@ -70,7 +70,7 @@ def test_pulse_only_network_shapes():
 def test_score_night_pulse_only():
     import os
     import pytest
-    from wristsleep.score import WEIGHTS, Scorer
+    from ppgstage.score import WEIGHTS, Scorer
     if not os.path.exists(WEIGHTS / 'rawnet_ppg.pt'):
         pytest.skip('weights not present')
     _, bvp, _ = synthetic()

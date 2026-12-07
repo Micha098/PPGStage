@@ -1,4 +1,4 @@
-# wrist-sleep-staging
+# PPGStage
 
 Sleep staging from an Empatica EmbracePlus wristband alone, for children and adolescents.
 
@@ -44,8 +44,8 @@ the deep network, LightGBM and Empatica's own sleep detection. REM in red.*
 ## Install
 
 ```bash
-git clone https://github.com/Micha098/wrist-sleep-staging.git
-cd wrist-sleep-staging
+git clone https://github.com/Micha098/PPGStage.git
+cd PPGStage
 pip install -e .          # numpy, pandas, torch, lightgbm
 ```
 
@@ -65,7 +65,7 @@ You need, per night:
    Empatica's wear detection; the deep network does not use it.
 
 ```bash
-python -m wristsleep.score nights.csv --out results/
+python -m ppgstage.score nights.csv --out results/
 ```
 
 `nights.csv` (`minutes_csv` may be left out):
@@ -84,7 +84,7 @@ was worn < 80% of the night).
 From Python:
 
 ```python
-from wristsleep.score import Scorer
+from ppgstage.score import Scorer
 sc = Scorer()
 epochs, summary = sc.score_night(start, end, bvp=bvp_df, acc=acc_df, minutes=minutes_df)  # minutes optional
 ```
@@ -114,12 +114,12 @@ available, probably because movement also shows in the pulse waveform. Use the p
 accelerometer is missing or unusable, and for other devices that record a raw PPG waveform.
 
 ```python
-from wristsleep.score import Scorer
+from ppgstage.score import Scorer
 epochs, summary = Scorer(model='ppg').score_night(start, end, bvp=bvp_df)   # bvp_df: time (Unix s), bvp
 ```
 
 ```bash
-python -m wristsleep.score nights.csv --model ppg --out results/   # acc_csv column may be left out
+python -m ppgstage.score nights.csv --model ppg --out results/   # acc_csv column may be left out
 ```
 
 **Other devices.** The model was trained on the Empatica EmbracePlus wrist PPG (64 Hz, resampled to 32 Hz) only:
@@ -128,7 +128,7 @@ PSG on the new device before relying on stages.
 
 ## What the models expect
 
-The scoring code rebuilds the inputs exactly as in training (`wristsleep/inputs.py`; tests compare it with the training
+The scoring code rebuilds the inputs exactly as in training (`ppgstage/inputs.py`; tests compare it with the training
 code):
 
 - 30-s epochs from the start of the night, up to 16 h; time of night in hours since the start.

@@ -9,16 +9,16 @@ Both models are trained on five stages (Wake, N1, N2, N3, REM). The four-stage o
 same hypnogram with N1 and N2 merged into Light.
 
 Python:
-    from wristsleep.score import Scorer
+    from ppgstage.score import Scorer
     sc = Scorer()
     epochs, summary = sc.score_night(start, end, bvp=bvp, acc=acc, minutes=None)
 
 Command line (one row per night in nights.csv: night_id, bvp_csv, acc_csv, start, end, and optionally minutes_csv):
-    python -m wristsleep.score nights.csv --out results/
+    python -m ppgstage.score nights.csv --out results/
 
 Pulse-only network (BVP + time of night; for nights or devices without a usable accelerometer):
     Scorer(model='ppg').score_night(start, end, bvp=bvp)
-    python -m wristsleep.score nights.csv --model ppg --out results/   (acc_csv may be left out)
+    python -m ppgstage.score nights.csv --model ppg --out results/   (acc_csv may be left out)
 """
 import argparse
 import json
