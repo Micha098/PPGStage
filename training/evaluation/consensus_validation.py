@@ -59,7 +59,10 @@ def match(A):
         x, y = d.stage.to_numpy(float), d.stage_dreem.to_numpy(float)
         r.update(n_epochs=len(d), n_auto=len(h), joined=int(d.yasa.notna().sum()))
         lab = ~np.isnan(x)
-        if not lab.any() or np.isnan(y[lab]).any() or (x[lab] != y[lab]).any():
+        if not lab.any():
+            info.append({**r, 'reason': 'no Dreem-scored epochs'})
+            continue
+        if np.isnan(y[lab]).any() or (x[lab] != y[lab]).any():
             info.append({**r, 'reason': 'Dreem labels differ from auto-staging Dreem'})
             continue
         if d.pops.isna().all() or d.yasa.isna().all():
