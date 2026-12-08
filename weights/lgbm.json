@@ -47,7 +47,7 @@
   "N3",
   "REM"
  ],
- "best_iteration": 734,
- "n_fit_epochs": 754229,
+ "best_iteration": 750,
+ "n_fit_epochs": 753691,
  "n_val_epochs": 183048
 }
