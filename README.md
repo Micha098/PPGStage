@@ -29,10 +29,10 @@ SSP Dreem power filter); night-level measures on whole nights. Empatica's own sl
 | 4-stage Cohen's kappa | **0.71** | 0.62 | – |
 | Macro F1 (4 stages) | **0.80** | 0.73 | – |
 | F1 light / N3 / REM | **0.72 / 0.84 / 0.75** | 0.64 / 0.79 / 0.60 | – |
-| 5-stage kappa (N1 F1) | **0.68** (0.34) | 0.59 (0.27) | – |
-| Sleep onset latency: bias, r per night | −2.0 min, **0.89** | +0.7 min, 0.83 | −1.9 min, **0.89** |
-| Total sleep time: bias, r per night | +31 min, 0.92 | +20 min, 0.91 | −38 min, 0.82 |
-| WASO: bias, within-child r | −9.6 min, 0.49 | −3.6 min, 0.57 | +52 min, 0.34 |
+| 5-stage kappa (N1 F1) | **0.68** (0.35) | 0.59 (0.28) | – |
+| Sleep onset latency: bias, r per night | −1.4 min, 0.89 | +0.6 min, 0.85 | −2.2 min, **0.90** |
+| Total sleep time: bias, r per night | +28 min, 0.91 | +21 min, 0.92 | −36 min, 0.83 |
+| WASO: bias, within-child r | −9.5 min, 0.49 | −4.6 min, 0.59 | +51.4 min, 0.34 |
 
 Sleep and wake are separated with high agreement by both models, well above the wristband's own algorithm, and the
 deep network identifies deep and REM sleep well. Sleep onset latency and total sleep time track the EEG closely from
@@ -104,14 +104,14 @@ the night. Held-out agreement with the EEG headband, next to the pulse + motion 
 
 | | Pulse + motion | Motion only |
 |---|---|---|
-| Wake/sleep kappa | 0.85 | 0.86 |
+| Wake/sleep kappa | 0.85 | 0.85 |
 | Wake F1 | 0.87 | 0.88 |
-| 4-stage kappa (macro F1) | **0.71** (0.80) | 0.61 (0.72) |
-| 5-stage kappa | **0.68** | 0.59 |
-| F1 light / N3 / REM | **0.72 / 0.84 / 0.75** | 0.62 / 0.81 / 0.55 |
-| Sleep onset latency: bias, r per night | −2.0 min, 0.89 | +0.1 min, 0.88 |
-| Total sleep time: bias, r per night | +31 min, 0.92 | +28 min, 0.92 |
-| WASO: bias, within-child r | −9.6 min, 0.49 | −10.7 min, 0.52 |
+| 4-stage kappa (macro F1) | **0.71** (0.80) | 0.62 (0.72) |
+| 5-stage kappa | **0.68** | 0.60 |
+| F1 light / N3 / REM | **0.72 / 0.84 / 0.75** | 0.63 / 0.81 / 0.56 |
+| Sleep onset latency: bias, r per night | −1.4 min, 0.89 | −1.1 min, 0.87 |
+| Total sleep time: bias, r per night | +28 min, 0.91 | +29 min, 0.92 |
+| WASO: bias, within-child r | −9.5 min, 0.49 | −11.0 min, 0.54 |
 
 Motion alone detects sleep and wake as well as pulse + motion, and deep sleep nearly as well; the pulse signal is
 what identifies REM sleep. Use the motion-only model for sleep/wake, SOL, TST and WASO from accelerometer-only devices,
