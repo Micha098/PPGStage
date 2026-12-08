@@ -91,6 +91,8 @@ def main():
     no_eeg = g.beta.transform(lambda x: x.isna().mean()) > 0.5  # no EEG markers -> cannot vouch for it
     E['stretch_ok'] = (unsc <= MAX_UNSCORED) & (noisy <= MAX_NOISY) & ~no_eeg
     E['mask_quality'] = E.stage.notna() & E.stretch_ok
+    # nights whose Dreem hypnogram belongs to another recording (evaluation/consensus_validation.py --wrong-nights)
+    E.loc[E.name.isin(pd.read_csv(f'{P}/qc/wrong_dreem_hypnogram_nights.csv').name), 'mask_quality'] = False
     E[['name', 'epoch', 'mask_quality', 'noisy', 'stretch_ok']].to_parquet(OUT, index=False, compression=None)  # cluster pyarrow: no snappy
     lab = {0: 'Wake', 1: 'REM', 2: 'N1', 3: 'N2', 4: 'N3'}
     print(f'EEG markers matched on {E.beta.notna().mean():.1%} of epochs')
