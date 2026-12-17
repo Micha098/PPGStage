@@ -125,7 +125,8 @@ rebuilds all paper figures from the saved predictions.
 
 ## Citation
 
-[Hacohen M., et al. Wrist-only sleep staging in autistic and typically developing children (in preparation).]
+[Hacohen M. Sleep staging from raw wrist photoplethysmography and accelerometry in children with and without neurodevelopmental conditions
+(https://doi.org/10.64898/2026.12.09.26370020))]
 
 ## License
 
